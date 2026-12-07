@@ -94,10 +94,10 @@ h1{
 .products{
   max-width:1200px;
   margin:0 auto;
-  padding:30px 30px 10px;
+  padding:30px 30px 20px;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:30px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:28px;
 }
 
 /* ================= PRODUCT CARD ================= */
@@ -107,6 +107,8 @@ h1{
   box-shadow:0 20px 50px rgba(0,0,0,.25);
   overflow:hidden;
   transition:.3s;
+  display:flex;
+  flex-direction:column;
 }
 
 .card:hover{
@@ -114,9 +116,10 @@ h1{
   box-shadow:0 0 20px rgba(255,217,0,.8);
 }
 
-.card video{
+.card video,
+.card img{
   width:100%;
-  height:380px;
+  height:280px;
   object-fit:cover;
   display:block;
 }
@@ -124,6 +127,9 @@ h1{
 .card .content{
   padding:22px;
   text-align:center;
+  flex:1;
+  display:flex;
+  flex-direction:column;
 }
 
 .card h3{
@@ -141,6 +147,8 @@ h1{
 
 .card a{
   display:inline-block;
+  margin-top:auto;
+  align-self:center;
   padding:12px 30px;
   background:#E70114;
   color:#FFFF00;
@@ -294,6 +302,12 @@ h1{
 }
 
 /* ================= RESPONSIVE ================= */
+@media(max-width:1024px){
+  .products{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
 @media(max-width:768px){
   nav{
     flex-direction:column;
@@ -333,13 +347,15 @@ h1{
     grid-template-columns:1fr;
   }
 
-  .card video{
-    height:300px;
+  .card video,
+  .card img{
+    height:240px;
   }
 }
 
 @media(max-width:600px){
   .products{
+    grid-template-columns:1fr;
     padding:20px 14px;
   }
 }
@@ -395,8 +411,8 @@ h1{
 <h1>Our Products</h1>
 
 <section class="products">
-  <div class="card">
-    <video src="v1.mp4" autoplay muted loop playsinline></video>
+  <div class="card" id="hdpe-yarn">
+    <img src="4.jpeg" alt="HDPE Monofilament Yarn">
     <div class="content">
       <h3>HDPE Monofilament Yarn</h3>
       <p>Precision-engineered yarn for weaving, braiding, and knitting with high strength and uniform thickness.</p>
@@ -404,12 +420,48 @@ h1{
     </div>
   </div>
 
-  <div class="card">
-    <video src="v2.mp4" autoplay muted loop playsinline></video>
+  <div class="card" id="virgin-niwar">
+    <img src="5.jpeg" alt="100% Virgin Niwar (Webbing)">
     <div class="content">
       <h3>100% Virgin Niwar (Webbing)</h3>
       <p>Strong virgin webbing with superior load-bearing capacity for beds, furniture, safety, and lashing.</p>
       <a href="virgin-niwar.html">View Product</a>
+    </div>
+  </div>
+
+  <div class="card" id="hdpe-lachha">
+    <img src="v6.jpeg" alt="HDPE Lachha">
+    <div class="content">
+      <h3>HDPE Lachha</h3>
+      <p>Strong HDPE lachha ropes suitable for agriculture and industrial use.</p>
+      <a href="hdpe-lachha.html">View Product</a>
+    </div>
+  </div>
+
+  <div class="card" id="hdpe-lachhi">
+    <img src="12.jpeg" alt="HDPE Lachhi">
+    <div class="content">
+      <h3>HDPE Lachhi</h3>
+      <p>Durable HDPE lachhi ropes with excellent tensile strength.</p>
+      <a href="hdpe-lachhi.html">View Product</a>
+    </div>
+  </div>
+
+  <div class="card" id="hdpe-rope">
+    <img src="v8.jpeg" alt="HDPE Rope">
+    <div class="content">
+      <h3>HDPE Rope</h3>
+      <p>High-quality HDPE ropes for commercial and heavy-duty applications.</p>
+      <a href="hdpe-rope.html">View Product</a>
+    </div>
+  </div>
+
+  <div class="card" id="pp-rope">
+    <img src="n2.jpeg" alt="PP Rope">
+    <div class="content">
+      <h3>PP Rope</h3>
+      <p>Premium polypropylene ropes known for flexibility and long life.</p>
+      <a href="pp-rope.html">View Product</a>
     </div>
   </div>
 </section>

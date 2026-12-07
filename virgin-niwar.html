@@ -405,17 +405,14 @@ h2{
   <div class="gallery">
     <div class="main-img">
       <div class="img-arrow left" onclick="prevImg()">◀</div>
-      <img id="currentImg" src="1.jpg" alt="Product Image">
+      <img id="currentImg" src="5.jpeg" alt="Product Image">
       <div class="img-arrow right" onclick="nextImg()">▶</div>
     </div>
 
     <div class="thumbs">
-      <img src="1.jpg" onclick="setImg(this.src)" alt="Thumb 1">
-      <img src="2.jpg" onclick="setImg(this.src)" alt="Thumb 2">
-      <img src="3.jpg" onclick="setImg(this.src)" alt="Thumb 3">
-      <img src="4.jpg" onclick="setImg(this.src)" alt="Thumb 4">
-      <img src="5.jpg" onclick="setImg(this.src)" alt="Thumb 5">
-      <img src="6.jpg" onclick="setImg(this.src)" alt="Thumb 6">
+      <img src="5.jpeg" onclick="setImg(this.src)" alt="Thumb 1">
+      <img src="2.jpeg" onclick="setImg(this.src)" alt="Thumb 2">
+      <img src="6.jpeg" onclick="setImg(this.src)" alt="Thumb 3">
     </div>
   </div>
 
@@ -510,13 +507,17 @@ h2{
 </a>
 
 <script>
-const images=["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg"];
+const images=["5.jpeg","2.jpeg","6.jpeg"];
 let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
 function setImg(src){
-  imgIndex=images.indexOf(src);
-  currentImg.src=src;
+  const name=src.split("/").pop();
+  const idx=images.indexOf(name);
+  if(idx!==-1){
+    imgIndex=idx;
+    currentImg.src=images[imgIndex];
+  }
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;

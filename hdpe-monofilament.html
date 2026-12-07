@@ -549,8 +549,12 @@ let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
 function setImg(src){
-  imgIndex=images.indexOf(src);
-  currentImg.src=src;
+  const name=src.split("/").pop();
+  const idx=images.indexOf(name);
+  if(idx!==-1){
+    imgIndex=idx;
+    currentImg.src=images[imgIndex];
+  }
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;

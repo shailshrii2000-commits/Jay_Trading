@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.innerHTML = whatsappIcon;
   });
 
-  const year = document.querySelectorAll("[data-year]");
+  const year = document.querySelectorAll("[data-year], #year");
   year.forEach((item) => {
     item.textContent = new Date().getFullYear();
   });
