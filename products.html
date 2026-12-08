@@ -15,6 +15,9 @@
 
 body{
   background:#FFF9C4;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
 }
 
 /* ================= NAVBAR (matches index) ================= */
@@ -93,11 +96,12 @@ h1{
 /* ================= PRODUCTS GRID ================= */
 .products{
   max-width:1200px;
+  width:100%;
   margin:0 auto;
   padding:30px 30px 20px;
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:28px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:30px;
 }
 
 /* ================= PRODUCT CARD ================= */
@@ -116,10 +120,9 @@ h1{
   box-shadow:0 0 20px rgba(255,217,0,.8);
 }
 
-.card video,
 .card img{
   width:100%;
-  height:280px;
+  height:320px;
   object-fit:cover;
   display:block;
 }
@@ -179,12 +182,17 @@ h1{
   filter:drop-shadow(0 8px 18px rgba(0,0,0,0.4));
 }
 
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
 /* ================= FOOTER ================= */
 .contact-footer{
   background:#E70114;
   color:#fff;
   padding:30px 20px;
-  margin-top:30px;
+  margin-top:auto;
 }
 
 .footer-container{
@@ -230,7 +238,7 @@ h1{
   color:#FFFF00;
 }
 
-/* ===== ENQUIRY FORM (contact page style) ===== */
+/* ===== ENQUIRY FORM ===== */
 .enquiry-form{
   display:flex;
   flex-direction:column;
@@ -302,12 +310,6 @@ h1{
 }
 
 /* ================= RESPONSIVE ================= */
-@media(max-width:1024px){
-  .products{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-
 @media(max-width:768px){
   nav{
     flex-direction:column;
@@ -347,9 +349,8 @@ h1{
     grid-template-columns:1fr;
   }
 
-  .card video,
   .card img{
-    height:240px;
+    height:260px;
   }
 }
 
@@ -411,26 +412,8 @@ h1{
 <h1>Our Products</h1>
 
 <section class="products">
-  <div class="card" id="hdpe-yarn">
-    <img src="4.jpeg" alt="HDPE Monofilament Yarn">
-    <div class="content">
-      <h3>HDPE Monofilament Yarn</h3>
-      <p>Precision-engineered yarn for weaving, braiding, and knitting with high strength and uniform thickness.</p>
-      <a href="hdpe-monofilament.html">View Product</a>
-    </div>
-  </div>
-
-  <div class="card" id="virgin-niwar">
-    <img src="5.jpeg" alt="100% Virgin Niwar (Webbing)">
-    <div class="content">
-      <h3>100% Virgin Niwar (Webbing)</h3>
-      <p>Strong virgin webbing with superior load-bearing capacity for beds, furniture, safety, and lashing.</p>
-      <a href="virgin-niwar.html">View Product</a>
-    </div>
-  </div>
-
   <div class="card" id="hdpe-lachha">
-    <img src="v6.jpeg" alt="HDPE Lachha">
+    <img src="New folder/A1.jpg" alt="HDPE Lachha">
     <div class="content">
       <h3>HDPE Lachha</h3>
       <p>Strong HDPE lachha ropes suitable for agriculture and industrial use.</p>
@@ -439,7 +422,7 @@ h1{
   </div>
 
   <div class="card" id="hdpe-lachhi">
-    <img src="12.jpeg" alt="HDPE Lachhi">
+    <img src="New folder/B2.jpg" alt="HDPE Lachhi">
     <div class="content">
       <h3>HDPE Lachhi</h3>
       <p>Durable HDPE lachhi ropes with excellent tensile strength.</p>
@@ -448,7 +431,7 @@ h1{
   </div>
 
   <div class="card" id="hdpe-rope">
-    <img src="v8.jpeg" alt="HDPE Rope">
+    <img src="New folder/C2.jpg" alt="HDPE Rope">
     <div class="content">
       <h3>HDPE Rope</h3>
       <p>High-quality HDPE ropes for commercial and heavy-duty applications.</p>
@@ -457,7 +440,7 @@ h1{
   </div>
 
   <div class="card" id="pp-rope">
-    <img src="n2.jpeg" alt="PP Rope">
+    <img src="New folder/D4.jpg" alt="PP Rope">
     <div class="content">
       <h3>PP Rope</h3>
       <p>Premium polypropylene ropes known for flexibility and long life.</p>

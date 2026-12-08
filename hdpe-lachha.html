@@ -482,17 +482,18 @@ h2{text-align:center;margin:30px 0;font-size:36px;color:#B00000}
   <div class="gallery">
     <div class="main-img">
       <div class="img-arrow left" onclick="prevImg()">◀</div>
-      <img id="currentImg" src="v6.jpeg" alt="HDPE Lachha">
+      <img id="currentImg" src="New folder/A1.jpg" alt="HDPE Lachha">
       <div class="img-arrow right" onclick="nextImg()">▶</div>
     </div>
 
     <div class="thumbs">
-      <img src="v6.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 1">
-      <img src="v4.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 2">
-      <img src="v8.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 3">
-      <img src="v14.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 4">
-      <img src="1.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 5">
-      <img src="12.jpeg" onclick="setImg(this.src)" alt="HDPE Lachha 6">
+      <img src="New folder/A1.jpg" onclick="setImg(0)" alt="HDPE Lachha 1">
+      <img src="New folder/A2.jpg" onclick="setImg(1)" alt="HDPE Lachha 2">
+      <img src="New folder/A4.jpg" onclick="setImg(2)" alt="HDPE Lachha 3">
+      <img src="New folder/A5.jpg" onclick="setImg(3)" alt="HDPE Lachha 4">
+      <img src="New folder/A6.jpg" onclick="setImg(4)" alt="HDPE Lachha 5">
+      <img src="New folder/A7.jpg" onclick="setImg(5)" alt="HDPE Lachha 6">
+      <img src="New folder/A8.jpg" onclick="setImg(6)" alt="HDPE Lachha 7">
     </div>
   </div>
 
@@ -505,10 +506,11 @@ h2{text-align:center;margin:30px 0;font-size:36px;color:#B00000}
     </p>
 
     <ul>
-      <li><strong>Applications:</strong> Agricultural bundling, baling, packaging, lifting, and industrial load securing.</li>
-      <li><strong>Sizes:</strong> 3mm, 4mm, 5mm, 6mm &amp; custom gauges.</li>
+      <li><strong>Sizes:</strong> 3mm, 4mm, 5mm, 6mm &amp; custom gauges</li>
+      <li><strong>Style:</strong> Twisted hank (Lachha) for superior grip and stability</li>
+      <li><strong>Color:</strong> Multicolor &amp; custom shades</li>
       <li><strong>Material:</strong> 100% Virgin HDPE (High-Density Polyethylene)</li>
-      <li><strong>Colors:</strong> Bright multicolor, white, blue, green, red, and custom shades.</li>
+      <li><strong>Usage:</strong> Binding, pulling, packaging, lifting &amp; securing heavy loads</li>
     </ul>
 
     <p>
@@ -524,11 +526,11 @@ h2{text-align:center;margin:30px 0;font-size:36px;color:#B00000}
       <h4>Q: What sizes are available?</h4>
       <p>A: 3mm, 4mm, 5mm, 6mm, and custom diameters on bulk orders.</p>
 
-      <h4>Q: Where is HDPE Lachha commonly used?</h4>
-      <p>A: Ideal for agriculture, crop bundling, commercial packaging, and industrial tying.</p>
+      <h4>Q: What type of design does it have?</h4>
+      <p>A: Twisted hank style for better grip, knot stability, and load handling.</p>
 
-      <h4>Q: Is UV stabilization available?</h4>
-      <p>A: Yes, UV-stabilized variants are available for prolonged outdoor sun exposure.</p>
+      <h4>Q: Where is HDPE Lachha commonly used?</h4>
+      <p>A: Ideal for agriculture, crop bundling, commercial packaging, binding, and industrial tying.</p>
 
       <h4>Q: Is it available in multiple colors?</h4>
       <p>A: Yes, vibrant multicolor and solid shades are available for easy sorting and visibility.</p>
@@ -539,17 +541,21 @@ h2{text-align:center;margin:30px 0;font-size:36px;color:#B00000}
 
 
 <script>
-const images=["v6.jpeg","v4.jpeg","v8.jpeg","v14.jpeg","1.jpeg","12.jpeg"];
+const images=[
+  "New folder/A1.jpg",
+  "New folder/A2.jpg",
+  "New folder/A4.jpg",
+  "New folder/A5.jpg",
+  "New folder/A6.jpg",
+  "New folder/A7.jpg",
+  "New folder/A8.jpg"
+];
 let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
-function setImg(src){
-  const name=src.split("/").pop();
-  const idx=images.indexOf(name);
-  if(idx!==-1){
-    imgIndex=idx;
-    currentImg.src=images[imgIndex];
-  }
+function setImg(idx){
+  imgIndex=idx;
+  currentImg.src=images[imgIndex];
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;

@@ -411,17 +411,20 @@ h2{
   <div class="gallery">
     <div class="main-img">
       <div class="img-arrow left" onclick="prevImg()">◀</div>
-      <img id="currentImg" src="n2.jpeg" alt="PP Rope">
+      <img id="currentImg" src="New folder/D4.jpg" alt="PP Rope">
       <div class="img-arrow right" onclick="nextImg()">▶</div>
     </div>
 
     <div class="thumbs">
-      <img src="n2.jpeg" onclick="setImg(this.src)" alt="PP Rope 1">
-      <img src="n1.jpeg" onclick="setImg(this.src)" alt="PP Rope 2">
-      <img src="n3.jpeg" onclick="setImg(this.src)" alt="PP Rope 3">
-      <img src="n4.jpeg" onclick="setImg(this.src)" alt="PP Rope 4">
-      <img src="n5.jpeg" onclick="setImg(this.src)" alt="PP Rope 5">
-      <img src="n6.jpeg" onclick="setImg(this.src)" alt="PP Rope 6">
+      <img src="New folder/D4.jpg" onclick="setImg(0)" alt="PP Rope 1">
+      <img src="New folder/D3.jpg" onclick="setImg(1)" alt="PP Rope 2">
+      <img src="New folder/D5.jpg" onclick="setImg(2)" alt="PP Rope 3">
+      <img src="New folder/D6.jpg" onclick="setImg(3)" alt="PP Rope 4">
+      <img src="New folder/D7.jpg" onclick="setImg(4)" alt="PP Rope 5">
+      <img src="New folder/D8.jpg" onclick="setImg(5)" alt="PP Rope 6">
+      <img src="New folder/D9.jpg" onclick="setImg(6)" alt="PP Rope 7">
+      <img src="New folder/D10.jpg" onclick="setImg(7)" alt="PP Rope 8">
+      <img src="New folder/D15.jpg" onclick="setImg(8)" alt="PP Rope 9">
     </div>
   </div>
 
@@ -432,7 +435,7 @@ h2{
     </p>
 
     <ul>
-      <li><strong>Applications:</strong> Marine mooring, logistics tie-downs, agricultural utility, packaging, and general commercial hoisting.</li>
+      <li><strong>Applications:</strong> Marine mooring, shipping &amp; cargo tie-downs, fishing, agricultural utility, packaging, and general commercial hoisting.</li>
       <li><strong>Specifications:</strong> Lightweight floating design, flexible handling, and customizable coil diameters and lengths.</li>
       <li><strong>Material:</strong> 100% Virgin Polypropylene (PP)</li>
       <li><strong>Durability:</strong> Resistant to rot, mildew, acids, alkalis, and moisture.</li>
@@ -516,17 +519,23 @@ h2{
 </a>
 
 <script>
-const images=["n2.jpeg","n1.jpeg","n3.jpeg","n4.jpeg","n5.jpeg","n6.jpeg"];
+const images=[
+  "New folder/D4.jpg",
+  "New folder/D3.jpg",
+  "New folder/D5.jpg",
+  "New folder/D6.jpg",
+  "New folder/D7.jpg",
+  "New folder/D8.jpg",
+  "New folder/D9.jpg",
+  "New folder/D10.jpg",
+  "New folder/D15.jpg"
+];
 let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
-function setImg(src){
-  const name=src.split("/").pop();
-  const idx=images.indexOf(name);
-  if(idx!==-1){
-    imgIndex=idx;
-    currentImg.src=images[imgIndex];
-  }
+function setImg(idx){
+  imgIndex=idx;
+  currentImg.src=images[imgIndex];
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;

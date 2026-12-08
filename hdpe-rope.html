@@ -411,17 +411,17 @@ h2{
   <div class="gallery">
     <div class="main-img">
       <div class="img-arrow left" onclick="prevImg()">◀</div>
-      <img id="currentImg" src="v8.jpeg" alt="HDPE Rope">
+      <img id="currentImg" src="New folder/C2.jpg" alt="HDPE Rope">
       <div class="img-arrow right" onclick="nextImg()">▶</div>
     </div>
 
     <div class="thumbs">
-      <img src="v8.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 1">
-      <img src="v1.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 2">
-      <img src="v3.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 3">
-      <img src="v4.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 4">
-      <img src="1.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 5">
-      <img src="3.jpeg" onclick="setImg(this.src)" alt="HDPE Rope 6">
+      <img src="New folder/C2.jpg" onclick="setImg(0)" alt="HDPE Rope 1">
+      <img src="New folder/C1.jpg" onclick="setImg(1)" alt="HDPE Rope 2">
+      <img src="New folder/C3.jpg" onclick="setImg(2)" alt="HDPE Rope 3">
+      <img src="New folder/C4.jpg" onclick="setImg(3)" alt="HDPE Rope 4">
+      <img src="New folder/C5.jpg" onclick="setImg(4)" alt="HDPE Rope 5">
+      <img src="New folder/C6.jpg" onclick="setImg(5)" alt="HDPE Rope 6">
     </div>
   </div>
 
@@ -432,10 +432,10 @@ h2{
     </p>
 
     <ul>
-      <li><strong>Applications:</strong> Marine &amp; fishing, cargo lashing, construction hauling, agriculture, and heavy-duty transport.</li>
-      <li><strong>Specifications:</strong> Multi-strand twisted construction with uniform diameter and custom coil lengths.</li>
+      <li><strong>Applications:</strong> Marine &amp; fishing, aquaculture, shipping &amp; cargo lashing, mooring, mountaineering utility, construction hauling, and agriculture.</li>
+      <li><strong>Specifications:</strong> Multi-strand twisted construction with uniform diameter and custom coil/roll lengths.</li>
       <li><strong>Material:</strong> 100% Virgin HDPE (High-Density Polyethylene)</li>
-      <li><strong>UV &amp; Chemical Resistance:</strong> Treated for outdoor exposure, moisture resistance, and chemical stability.</li>
+      <li><strong>UV &amp; Chemical Resistance:</strong> Treated for outdoor exposure, zero moisture absorption, and high abrasion resistance.</li>
     </ul>
 
     <p>
@@ -516,17 +516,20 @@ h2{
 </a>
 
 <script>
-const images=["v8.jpeg","v1.jpeg","v3.jpeg","v4.jpeg","1.jpeg","3.jpeg"];
+const images=[
+  "New folder/C2.jpg",
+  "New folder/C1.jpg",
+  "New folder/C3.jpg",
+  "New folder/C4.jpg",
+  "New folder/C5.jpg",
+  "New folder/C6.jpg"
+];
 let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
-function setImg(src){
-  const name=src.split("/").pop();
-  const idx=images.indexOf(name);
-  if(idx!==-1){
-    imgIndex=idx;
-    currentImg.src=images[imgIndex];
-  }
+function setImg(idx){
+  imgIndex=idx;
+  currentImg.src=images[imgIndex];
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;

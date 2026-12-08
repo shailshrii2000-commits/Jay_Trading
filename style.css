@@ -351,7 +351,7 @@ nav a.active {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   margin-top: 28px;
 }
@@ -734,12 +734,6 @@ nav a.active {
 @media (max-width: 600px) {
   .card video {
     height: 300px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

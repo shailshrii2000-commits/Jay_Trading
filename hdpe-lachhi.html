@@ -411,31 +411,29 @@ h2{
   <div class="gallery">
     <div class="main-img">
       <div class="img-arrow left" onclick="prevImg()">◀</div>
-      <img id="currentImg" src="12.jpeg" alt="HDPE Lachhi">
+      <img id="currentImg" src="New folder/B2.jpg" alt="HDPE Lachhi">
       <div class="img-arrow right" onclick="nextImg()">▶</div>
     </div>
 
     <div class="thumbs">
-      <img src="12.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 1">
-      <img src="v5.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 2">
-      <img src="v9.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 3">
-      <img src="v11.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 4">
-      <img src="v2.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 5">
-      <img src="v7.jpeg" onclick="setImg(this.src)" alt="HDPE Lachhi 6">
+      <img src="New folder/B2.jpg" onclick="setImg(0)" alt="HDPE Lachhi 1">
+      <img src="New folder/B3.jpg" onclick="setImg(1)" alt="HDPE Lachhi 2">
+      <img src="New folder/B4.jpg" onclick="setImg(2)" alt="HDPE Lachhi 3">
+      <img src="New folder/B6.jpg" onclick="setImg(3)" alt="HDPE Lachhi 4">
     </div>
   </div>
 
   <div class="product-info">
     <h3>About This Product</h3>
     <p>
-      Durable HDPE lachhi ropes with excellent tensile strength. Produced from 100% virgin high-density polyethylene, Jay Trading HDPE Lachhi offers smooth handling, dependable knot retention, and resistance to moisture, rot, and harsh weather.
+      Durable HDPE lachhi ropes with excellent tensile strength. Manufactured by Jay Trading from 100% virgin high-density polyethylene, our compact HDPE Lachhi hanks offer plain patterned packaging, smooth handling, dependable knot retention, and resistance to moisture and weather.
     </p>
 
     <ul>
-      <li><strong>Applications:</strong> Agricultural tying, greenhouse support, commercial bundling, fishing &amp; general utility use.</li>
-      <li><strong>Specifications:</strong> Uniform twist, compact lachhi packaging, and custom weight/length options.</li>
+      <li><strong>Applications:</strong> Utility tying, binding, pulling, agricultural bundling, and commercial retail packaging.</li>
+      <li><strong>Packaging:</strong> Compact plain-patterned hank (Lachhi) bundles in customizable weights and lengths.</li>
       <li><strong>Material:</strong> 100% Virgin HDPE (High-Density Polyethylene)</li>
-      <li><strong>Colors:</strong> Natural white, red, yellow, blue, green, and custom masterbatch shades.</li>
+      <li><strong>Colors:</strong> Vibrant multicolor packs (red, blue, green, yellow, orange) and custom masterbatch shades.</li>
     </ul>
 
     <p>
@@ -516,17 +514,18 @@ h2{
 </a>
 
 <script>
-const images=["12.jpeg","v5.jpeg","v9.jpeg","v11.jpeg","v2.jpeg","v7.jpeg"];
+const images=[
+  "New folder/B2.jpg",
+  "New folder/B3.jpg",
+  "New folder/B4.jpg",
+  "New folder/B6.jpg"
+];
 let imgIndex=0;
 const currentImg=document.getElementById("currentImg");
 
-function setImg(src){
-  const name=src.split("/").pop();
-  const idx=images.indexOf(name);
-  if(idx!==-1){
-    imgIndex=idx;
-    currentImg.src=images[imgIndex];
-  }
+function setImg(idx){
+  imgIndex=idx;
+  currentImg.src=images[imgIndex];
 }
 function nextImg(){
   imgIndex=(imgIndex+1)%images.length;
