@@ -57,4 +57,45 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }, 850);
   }
+
+  const punchline = document.getElementById("heroPunchline");
+  if (punchline) {
+    const punchlines = [
+      "Strength you can trust, flexibility you can count on!",
+      "Tie it all together with our plastic ropes!",
+      "Rope in the possibilities — durable & reliable!"
+    ];
+    let pIndex = 0;
+    setInterval(() => {
+      punchline.classList.add("fade-out");
+      setTimeout(() => {
+        pIndex = (pIndex + 1) % punchlines.length;
+        punchline.textContent = punchlines[pIndex];
+        punchline.classList.remove("fade-out");
+      }, 600);
+    }, 3200);
+  }
+
+  const track = document.querySelector(".slider-track");
+  const fullSlides = document.querySelectorAll(".full-slide");
+  const nextBtn = document.querySelector(".arrow.right");
+  const prevBtn = document.querySelector(".arrow.left");
+  if (track && fullSlides.length) {
+    let fullIndex = 0;
+    const total = fullSlides.length;
+    const updateSlider = () => {
+      track.style.transform = `translateX(-${fullIndex * 100}%)`;
+    };
+    const nextSlide = () => {
+      fullIndex = (fullIndex + 1) % total;
+      updateSlider();
+    };
+    const prevSlide = () => {
+      fullIndex = (fullIndex - 1 + total) % total;
+      updateSlider();
+    };
+    if (nextBtn) nextBtn.addEventListener("click", nextSlide);
+    if (prevBtn) prevBtn.addEventListener("click", prevSlide);
+    setInterval(nextSlide, 3000);
+  }
 });
