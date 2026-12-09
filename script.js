@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       label: "WhatsApp",
-      href: "https://wa.me/",
+      href: "https://wa.me/919408967690",
       svg: whatsappIcon
     }
   ];
