@@ -98,10 +98,11 @@ nav a.active {
 
 .hero {
   width: 100%;
-  min-height: 78vh;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 88px);
   position: relative;
   overflow: hidden;
-  background: #000;
+  background: #f5f5f5;
 }
 
 .hero-slider,
@@ -113,10 +114,11 @@ nav a.active {
 .hero-slide {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   opacity: 0;
   filter: blur(10px);
-  transform: scale(1.04);
+  transform: scale(1.02);
   transition: opacity 1.2s ease, filter 1.2s ease, transform 1.2s ease;
 }
 
@@ -124,16 +126,6 @@ nav a.active {
   opacity: 1;
   filter: blur(0);
   transform: scale(1);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.54)),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.42), transparent 45%);
-  z-index: 1;
 }
 
 .hero-overlay {
@@ -491,42 +483,60 @@ nav a.active {
   margin: 12px 0;
 }
 
-.enquiry-form {
-  display: grid;
-  gap: 12px;
+.enquiry-form,
+.footer-enquiry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.enquiry-form .row {
+.enquiry-form .row,
+.footer-enquiry .row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
 }
 
 .enquiry-form input,
 .enquiry-form textarea,
-.enquiry-form select {
+.enquiry-form select,
+.footer-enquiry input,
+.footer-enquiry textarea {
   width: 100%;
-  border: 0;
-  outline: 0;
-  border-radius: 12px;
-  padding: 13px 14px;
-  background: #fff9c9;
-  color: var(--ink);
-  font-size: 15px;
-  box-shadow: inset 0 0 0 1px rgba(231, 1, 20, 0.15);
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
 }
 
-.enquiry-form textarea {
-  min-height: 120px;
-  resize: vertical;
+.enquiry-form textarea,
+.footer-enquiry textarea {
+  height: 44px;
+  resize: none;
 }
 
-.enquiry-form button {
-  justify-self: start;
+.enquiry-form button,
+.footer-enquiry button {
+  padding: 10px;
+  background: #ffff00;
+  color: #e70114;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.enquiry-form button:hover,
+.footer-enquiry button:hover {
+  background: #0bca31;
+  color: #ffff00;
 }
 
 .contact-footer {
-  background: var(--red);
+  background: #e70114;
   color: #fff;
   padding: 30px 20px;
   margin-top: auto;
@@ -537,24 +547,26 @@ nav a.active {
   margin: auto;
   display: grid;
   grid-template-columns: 1.2fr 1fr 1.8fr;
-  gap: 22px;
+  gap: 20px;
 }
 
 .footer-box h3 {
   margin-bottom: 10px;
-  color: var(--yellow);
+  color: #ffff00;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-.footer-box p,
-.footer-box li,
-.footer-copy {
+.footer-box p {
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
+  margin-bottom: 6px;
 }
 
 .footer-copy {
   margin-top: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .footer-box ul {
@@ -568,10 +580,11 @@ nav a.active {
 .footer-box a {
   color: #fff;
   text-decoration: none;
+  font-size: 14px;
 }
 
 .footer-box a:hover {
-  color: var(--yellow);
+  color: #ffff00;
 }
 
 .social-links {
@@ -595,8 +608,8 @@ nav a.active {
 
 .social-icon:hover {
   transform: translateY(-4px);
-  background: var(--yellow);
-  color: var(--red);
+  background: #ffff00;
+  color: #e70114;
 }
 
 .social-icon svg,
@@ -604,47 +617,6 @@ nav a.active {
   width: 22px;
   height: 22px;
   fill: currentColor;
-}
-
-.footer-enquiry {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-enquiry .row {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 8px;
-}
-
-.footer-enquiry input,
-.footer-enquiry textarea {
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.footer-enquiry textarea {
-  height: 44px;
-  resize: none;
-}
-
-.footer-enquiry button {
-  padding: 10px;
-  background: var(--yellow);
-  color: var(--red);
-  border: none;
-  border-radius: 6px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.footer-enquiry button:hover {
-  background: #0bca31;
-  color: #ffff00;
 }
 
 .whatsapp-float {
@@ -760,8 +732,7 @@ nav a.active {
   }
 
   .badge-band,
-  .quality-grid,
-  .footer-container {
+  .quality-grid {
     grid-template-columns: 1fr;
   }
 
@@ -773,8 +744,15 @@ nav a.active {
   .wide {
     grid-column: span 2;
   }
+}
 
-  .footer-enquiry {
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-form .row,
+  .footer-enquiry .row {
     grid-template-columns: 1fr;
   }
 }
@@ -800,12 +778,8 @@ nav a.active {
     font-size: 14px;
   }
 
-  .hero,
   .hero-overlay {
     min-height: 68vh;
-  }
-
-  .hero-overlay {
     padding: 42px 24px;
   }
 
