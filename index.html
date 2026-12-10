@@ -205,6 +205,7 @@
 <div class="footer-box brand-box">
         <h3>JAY TRADING</h3>
         <p>Trusted Manufacturers &amp; Global Exporters of Industrial Polymer Products</p>
+        <p>Email: <a href="mailto:info.jayplastic@gmail.com" style="color:#FFFF00;text-decoration:none;font-weight:600;">info.jayplastic@gmail.com</a></p>
         <div class="footer-copy">
           © <span id="year"></span> Jay Trading — All Rights Reserved
         </div>
@@ -233,13 +234,13 @@
       </div>
       <div class="footer-box enquiry-box">
         <h3>Send Enquiry</h3>
-        <form class="enquiry-form">
+        <form class="enquiry-form" action="mailto:info.jayplastic@gmail.com" method="post" enctype="text/plain">
           <div class="row">
-            <input type="text" placeholder="Your Name" required>
-            <textarea placeholder="Your Message" required></textarea>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
           </div>
-          <input type="email" placeholder="Your Email" required>
-          <input type="tel" placeholder="Mobile Number" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <input type="tel" name="mobile" placeholder="Mobile Number" required>
           <button type="submit">Send</button>
         </form>
       </div>
